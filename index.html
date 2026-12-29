@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Us, 2027</title>
+<style>
+:root{color-scheme:light dark;--bg:#fbf3f1;--card:#fff;--ink:#3b1f28;--accent:#b23a5a}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1216;--card:#2b1b21;--ink:#f7e6e9;--accent:#f0809c}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif;text-align:center;line-height:1.6}
+section{max-width:560px;margin:0 auto;padding:15vh 24px}
+h1{font-size:2.6rem;font-weight:400;margin:0 0 16px}
+.card{background:var(--card);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 6px 24px #0001}
+button{font:inherit;background:var(--accent);color:var(--bg);border:0;border-radius:40px;padding:14px 34px;cursor:pointer}
+.heart{position:fixed;bottom:-30px;color:var(--accent);animation:up 4s ease-in forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh);opacity:0}}
+</style>
+</head>
+<body>
+
+<!-- CHANGE THE WORDS BELOW -->
+<section>
+  <h1>Hi, you.</h1>
+  <p>A new year is coming, and I'd choose you all over again.</p>
+  <p>&darr;</p>
+</section>
+
+<section>
+  <h1>Things I love about us</h1>
+  <div class="card">The way you (add a memory here)</div>
+  <div class="card">That day we (add a memory here)</div>
+  <div class="card">How we always (add a little habit here)</div>
+</section>
+
+<section>
+  <h1>My promises for 2027</h1>
+  <div class="card">To listen, even when I think I'm right.</div>
+  <div class="card">To plan one new adventure with you.</div>
+  <div class="card">To keep choosing us on the ordinary days.</div>
+</section>
+
+<section>
+  <h1>Will you do 2027 with me?</h1>
+  <p><button id="yes">Yes</button></p>
+  <p id="reply" aria-live="polite"></p>
+</section>
+
+<script>
+document.getElementById('yes').onclick = () => {
+  document.getElementById('reply').textContent = "I hoped you'd say that. I love you.";
+  for (let i = 0; i < 60; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = '\u2665';
+    h.style.left = Math.random() * 95 + 'vw';
+    h.style.fontSize = 14 + Math.random() * 28 + 'px';
+    h.style.animationDelay = Math.random() * 1.5 + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+  }
+};
+</script>
+</body>
+</html>
