@@ -41,10 +41,41 @@ button{font:inherit;background:var(--accent);color:var(--bg);border:0;border-rad
 </section>
 
 <section>
+  <section>
   <h1>Will you do 2027 with me?</h1>
-  <p><button id="yes">Yes</button></p>
-  <p id="reply" aria-live="polite"></p>
+  <p>
+    <button id="yes" style="margin:6px">Yes</button>
+    <button id="no" style="margin:6px">No</button>
+  </p>
+  <p id="reply" aria-live="polite" style="font-size:1.8rem"></p>
 </section>
+
+<script>
+const yes = document.getElementById('yes');
+const no = document.getElementById('no');
+let turned = false;
+
+function kiss() {
+  document.getElementById('reply').textContent = "I'll think about it 😘";
+  for (let i = 0; i < 40; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = '💋';
+    h.style.left = Math.random() * 92 + 'vw';
+    h.style.fontSize = 18 + Math.random() * 24 + 'px';
+    h.style.animationDelay = Math.random() * 1.5 + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+  }
+}
+
+yes.onclick = kiss;
+no.onclick = () => {
+  if (turned) return kiss();
+  turned = true;
+  no.textContent = 'Yes';
+};
+</script>
 
 <script>
 document.getElementById('yes').onclick = () => {
